@@ -1,10 +1,11 @@
 import random 
 
 def encrypt(text, e, n):
-    return [pow(ord(c) , e, n) for c in text]
+    return [pow(b, e, n) for b in text.encode("utf-8")]
 
 def decrypt(nums, key, n):
-    return "".join(chr(pow(x, key, n)) for x in nums)
+    unlocked = [pow(x, key, n) for x in nums]
+    return bytes(unlocked).decode("utf-8")
 
 def is_prime(n):
     divNum = 2 
@@ -50,8 +51,18 @@ def generate_keys():
 
     return n, e, d
 
+def get_pin(): 
+    while True: 
+        try: 
+            return int(input("PIN: "))
+        except ValueError: 
+            print("OOPS! The PIN is only numbers, try again! 💌 ")
+    
+
 for i in range(100):
     n, e, d = generate_keys()
-    assert decrypt(encrypt("hi bestie", e, n), d, n) == "hi bestie"
+    assert decrypt(encrypt("hi bestie 💌", e, n), d, n) == "hi bestie 💌"
 print("all good!")
+
+print(get_pin())
 
